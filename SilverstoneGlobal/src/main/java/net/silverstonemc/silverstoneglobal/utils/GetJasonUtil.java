@@ -1,4 +1,4 @@
-package net.silverstonemc.silverstoneglobal;
+package net.silverstonemc.silverstoneglobal.utils;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;

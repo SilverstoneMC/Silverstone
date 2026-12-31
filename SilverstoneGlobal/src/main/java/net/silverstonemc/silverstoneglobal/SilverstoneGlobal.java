@@ -13,6 +13,7 @@ import net.silverstonemc.silverstoneglobal.discord.Errors;
 import net.silverstonemc.silverstoneglobal.discord.TPS;
 import net.silverstonemc.silverstoneglobal.events.*;
 
+import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.event.Listener;
@@ -20,6 +21,8 @@ import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.popcraft.chunky.api.ChunkyAPI;
 
 import java.util.concurrent.TimeUnit;
 
@@ -30,11 +33,13 @@ public class SilverstoneGlobal extends JavaPlugin implements Listener {
     private static SilverstoneGlobal instance;
     private Errors errors;
     private IEssentials essentials;
+    private ChunkyAPI chunky;
 
     @Override
     public void onEnable() {
         instance = this;
         essentials = (IEssentials) getServer().getPluginManager().getPlugin("Essentials");
+        chunky = Bukkit.getServer().getServicesManager().load(ChunkyAPI.class);
 
         saveDefaultConfig();
 
@@ -166,5 +171,9 @@ public class SilverstoneGlobal extends JavaPlugin implements Listener {
 
     public IEssentials getEssentials() {
         return essentials;
+    }
+
+    public @Nullable ChunkyAPI getChunky() {
+        return chunky;
     }
 }

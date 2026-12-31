@@ -5,6 +5,7 @@ version: %VERSION%
 author: JasonHorkles
 api-version: '26.4.1'
 softdepend:
+  - Chunky
   - Essentials
 depend:
   - LuckPerms

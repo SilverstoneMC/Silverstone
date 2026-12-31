@@ -3,8 +3,9 @@ package net.silverstonemc.silverstoneglobal.discord;
 import net.dv8tion.jda.api.utils.MarkdownUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.silverstonemc.silverstoneglobal.GetJasonUtil;
 import net.silverstonemc.silverstoneglobal.SilverstoneGlobal;
+import net.silverstonemc.silverstoneglobal.utils.ChunkyUtil;
+import net.silverstonemc.silverstoneglobal.utils.GetJasonUtil;
 
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -126,9 +127,10 @@ public class Errors extends AbstractAppender {
     }
 
     private void sendDiscordMessage(StringBuilder builder) {
-        // Make message silent if Jason is online
+        // Make message silent if Jason is online or if Chunky is running
         //noinspection DataFlowIssue
         SilverstoneGlobal.jda.getTextChannelById(1076713224612880404L).sendMessage(MarkdownUtil.codeblock("accesslog",
-            builder.toString())).setSuppressedNotifications(GetJasonUtil.getPlayer().isPresent()).queue();
+            builder.toString())).setSuppressedNotifications(GetJasonUtil.getPlayer()
+            .isPresent() || ChunkyUtil.isRunning()).queue();
     }
 }

@@ -2,8 +2,9 @@ package net.silverstonemc.silverstoneglobal.discord;
 
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
-import net.silverstonemc.silverstoneglobal.GetJasonUtil;
 import net.silverstonemc.silverstoneglobal.SilverstoneGlobal;
+import net.silverstonemc.silverstoneglobal.utils.ChunkyUtil;
+import net.silverstonemc.silverstoneglobal.utils.GetJasonUtil;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -29,6 +30,10 @@ public class TPS {
     @SuppressWarnings("DataFlowIssue")
     private static void sendMessage(double tps) {
         if (tps > 18) return;
+        if (ChunkyUtil.isRunning()) {
+            cooldown();
+            return;
+        }
 
         TextChannel channel = SilverstoneGlobal.jda.getTextChannelById(1075643352814456892L);
 
