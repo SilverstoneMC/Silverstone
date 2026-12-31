@@ -13,7 +13,6 @@ import net.silverstonemc.silverstoneglobal.discord.Errors;
 import net.silverstonemc.silverstoneglobal.discord.TPS;
 import net.silverstonemc.silverstoneglobal.events.*;
 
-import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.event.Listener;
@@ -39,7 +38,8 @@ public class SilverstoneGlobal extends JavaPlugin implements Listener {
     public void onEnable() {
         instance = this;
         essentials = (IEssentials) getServer().getPluginManager().getPlugin("Essentials");
-        chunky = Bukkit.getServer().getServicesManager().load(ChunkyAPI.class);
+        if (getServer().getPluginManager().getPlugin("Chunky") != null)
+            chunky = getServer().getServicesManager().load(ChunkyAPI.class);
 
         saveDefaultConfig();
 
