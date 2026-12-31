@@ -6,7 +6,7 @@
 
     <groupId>net.silverstonemc</groupId>
     <artifactId>SilverstoneGlobal</artifactId>
-    <version>7.9.2</version>
+    <version>8.0.0</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
@@ -108,7 +108,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>versions-maven-plugin</artifactId>
-                <version>2.21.0</version>
+                <version>2.26.0</version>
                 <configuration>
                     <generateBackupPoms>false</generateBackupPoms>
                     <allowMinorUpdates>true</allowMinorUpdates>
@@ -138,11 +138,10 @@
             <url>https://repo.essentialsx.net/releases/</url>
         </repository>
 
-        <!-- Triumph GUI -->
+        <!-- InvUI -->
         <repository>
-            <id>repo</id>
-            <name>TriumphTeam</name>
-            <url>https://repo.triumphteam.dev/snapshots</url>
+            <id>xenondevs</id>
+            <url>https://repo.xenondevs.xyz/releases</url>
         </repository>
     </repositories>
 
@@ -150,29 +149,14 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>26.2.build.116-stable</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>net.luckperms</groupId>
-            <artifactId>api</artifactId>
-            <version>5.5</version>
+            <version>26.4.1.build.93-beta</version>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
             <groupId>net.dv8tion</groupId>
             <artifactId>JDA</artifactId>
-            <version>6.4.2</version>
-        </dependency>
-
-        <dependency>
-            <groupId>me.rerere.matrix</groupId>
-            <artifactId>Matrix</artifactId>
-            <version>0</version>
-            <scope>system</scope>
-            <systemPath>C:/Users/jason/Documents/Documents/MC Server Plugins/Plugins/Matrix.jar</systemPath>
+            <version>6.8.0</version>
         </dependency>
 
         <dependency>
@@ -196,10 +180,11 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- https://github.com/NichtStudioCode/InvUI/releases -->
         <dependency>
-            <groupId>dev.triumphteam</groupId>
-            <artifactId>triumph-gui-paper</artifactId>
-            <version>4.0.0-SNAPSHOT</version>
+            <groupId>xyz.xenondevs.invui</groupId>
+            <artifactId>invui</artifactId>
+            <version>2.6.0</version>
         </dependency>
     </dependencies>
 

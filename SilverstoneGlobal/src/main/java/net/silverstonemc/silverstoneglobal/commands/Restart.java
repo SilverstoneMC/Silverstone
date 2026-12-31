@@ -30,12 +30,12 @@ public class Restart implements CommandExecutor {
 
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, String @NotNull [] args) {
         // #serverSpecific
-        // Send to minigames server if anything but the minigames server
+        // Send to creative server if anything but the creative server
         String server;
 
         //noinspection DataFlowIssue
-        if (plugin.getConfig().getString("server").equals("minigames")) server = "creative";
-        else server = "minigames";
+        if (plugin.getConfig().getString("server").equals("creative")) server = "survival";
+        else server = "creative";
 
         String finalServer = server;
         switch (cmd.getName().toLowerCase()) {

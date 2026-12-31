@@ -12,6 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class Spectate implements CommandExecutor {
     public Spectate(JavaPlugin plugin) {
@@ -30,19 +31,8 @@ public class Spectate implements CommandExecutor {
 
         switch (cmd.getName().toLowerCase()) {
             case "spectate" -> {
-                Player target = Bukkit.getPlayer(args[0]);
-
-                // If player is null
-                if (target == null) {
-                    sender.sendMessage(Component.text(
-                        "Please provide an online player!",
-                        NamedTextColor.RED));
-                    return true;
-                }
-
-                player.setGameMode(GameMode.SPECTATOR);
-                player.setSpectatorTarget(null);
-                player.setInvisible(true);
+                Player target = getTarget(sender, args[0], player);
+                if (target == null) return true;
 
                 new BukkitRunnable() {
                     @Override
@@ -66,19 +56,8 @@ public class Spectate implements CommandExecutor {
             }
 
             case "watch" -> {
-                Player target = Bukkit.getPlayer(args[0]);
-
-                // If player is null
-                if (target == null) {
-                    sender.sendMessage(Component.text(
-                        "Please provide an online player!",
-                        NamedTextColor.RED));
-                    return true;
-                }
-
-                player.setGameMode(GameMode.SPECTATOR);
-                player.setSpectatorTarget(null);
-                player.setInvisible(true);
+                Player target = getTarget(sender, args[0], player);
+                if (target == null) return true;
 
                 new BukkitRunnable() {
                     @Override
@@ -98,5 +77,20 @@ public class Spectate implements CommandExecutor {
         }
 
         return true;
+    }
+
+    private @Nullable Player getTarget(CommandSender sender, String playerName, Player player) {
+        Player target = Bukkit.getPlayer(playerName);
+
+        // If player is null
+        if (target == null) {
+            sender.sendMessage(Component.text("Please provide an online player!", NamedTextColor.RED));
+            return null;
+        }
+
+        player.setGameMode(GameMode.SPECTATOR);
+        player.setSpectatorTarget(null);
+        player.setInvisible(true);
+        return target;
     }
 }

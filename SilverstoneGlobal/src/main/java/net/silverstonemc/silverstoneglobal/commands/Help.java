@@ -22,8 +22,6 @@ public class Help implements CommandExecutor {
         // #serverSpecific
         //noinspection DataFlowIssue
         switch (plugin.getConfig().getString("server").toLowerCase()) {
-            case "minigames" -> plugin.getServer().dispatchCommand(sender, "htp");
-
             case "creative" -> sender.sendMessage(Component.empty().append(
                 Component.text("\nCommands:", NamedTextColor.GREEN, TextDecoration.BOLD),
 
@@ -51,9 +49,6 @@ public class Help implements CommandExecutor {
                     .clickEvent(ClickEvent.suggestCommand("/p delete")),
                 Component.text("to delete your plot", NamedTextColor.GREEN),
 
-                Component.text("\n/stuck ", NamedTextColor.AQUA).clickEvent(ClickEvent.runCommand("/stuck")),
-                Component.text("if trapped in a plot", NamedTextColor.GREEN),
-
                 Component.text("\n/wesui toggle ", NamedTextColor.AQUA)
                     .clickEvent(ClickEvent.runCommand("/wesui toggle")),
 
@@ -63,7 +58,7 @@ public class Help implements CommandExecutor {
                     NamedTextColor.RED,
                     TextDecoration.BOLD)));
 
-            case "survival", "events" -> plugin.getServer().dispatchCommand(sender, "tips");
+            case "survival" -> plugin.getServer().dispatchCommand(sender, "tips");
         }
         return true;
     }

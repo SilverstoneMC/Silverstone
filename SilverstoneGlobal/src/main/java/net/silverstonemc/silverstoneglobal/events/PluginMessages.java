@@ -86,11 +86,8 @@ public class PluginMessages implements PluginMessageListener {
             }
 
             case "joinsound" -> {
-                boolean isVanished = in.readBoolean();
-
                 for (Player players : Bukkit.getOnlinePlayers()) {
                     if (players == sender) continue;
-                    if (isVanished) if (!players.hasPermission("silverstone.moderator")) continue;
 
                     if (players.hasPermission("silverstone.jlsounds.enabled"))
                         players.playSound(
@@ -103,11 +100,8 @@ public class PluginMessages implements PluginMessageListener {
             }
 
             case "switchsound" -> {
-                boolean isVanished = in.readBoolean();
-
                 for (Player players : Bukkit.getOnlinePlayers()) {
                     if (players == sender) continue;
-                    if (isVanished) if (!players.hasPermission("silverstone.moderator")) continue;
 
                     if (players.hasPermission("silverstone.jlsounds.enabled"))
                         players.playSound(
@@ -120,11 +114,8 @@ public class PluginMessages implements PluginMessageListener {
             }
 
             case "leavesound" -> {
-                boolean isVanished = in.readBoolean();
-
                 for (Player players : Bukkit.getOnlinePlayers()) {
                     if (players == sender) continue;
-                    if (isVanished) if (!players.hasPermission("silverstone.moderator")) continue;
 
                     if (players.hasPermission("silverstone.jlsounds.enabled"))
                         players.playSound(

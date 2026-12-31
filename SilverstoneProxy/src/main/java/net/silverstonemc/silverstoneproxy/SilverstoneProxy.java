@@ -21,9 +21,6 @@ import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.OnlineStatus;
 import net.dv8tion.jda.api.entities.Activity;
-import net.dv8tion.jda.api.requests.GatewayIntent;
-import net.dv8tion.jda.api.utils.MemberCachePolicy;
-import net.dv8tion.jda.api.utils.cache.CacheFlag;
 import net.luckperms.api.LuckPerms;
 import net.luckperms.api.LuckPermsProvider;
 import net.silverstonemc.silverstoneproxy.commands.*;
@@ -38,10 +35,9 @@ import java.nio.file.Path;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-@Plugin(id = "silverstoneproxy", name = "SilverstoneProxy", version = "%VERSION%", description = "Features for the Silverstone proxy, including warnings", authors = {"JasonHorkles"}, dependencies = {
+@Plugin(id = "silverstoneproxy", name = "SilverstoneProxy", version = "%VERSION%", description = "Features for the Silverstone proxy", authors = {"JasonHorkles"}, dependencies = {
     @Dependency(id = "luckperms"),
     @Dependency(id = "carbonchat"),
-    @Dependency(id = "libertybans")
 })
 
 public class SilverstoneProxy {
@@ -104,8 +100,6 @@ public class SilverstoneProxy {
 
         server.getChannelRegistrar().register(IDENTIFIER);
 
-        new AutoBroadcast(this).scheduleBroadcasts();
-
         // Uptime heartbeat
         try {
             Heartbeat heartbeat = new Heartbeat(new Secrets().heartbeatUrl(), logger);
@@ -118,22 +112,14 @@ public class SilverstoneProxy {
 
     private void registerCommands() {
         CommandManager commandManager = server.getCommandManager();
-        commandManager.register(commandManager.metaBuilder("bcnetworkrestart").build(), new Restart(this));
+        commandManager.register(commandManager.metaBuilder("bcnetworkrestart").build(), new BroadcastRestart(this));
         commandManager.register(commandManager.metaBuilder("chatsounds").build(), new ChatSounds(this));
         commandManager.register(commandManager.metaBuilder("discord").build(), new Discord());
-        commandManager.register(
-            commandManager.metaBuilder("forums").aliases(
-                "site",
-                "bugreport",
-                "reportbug",
-                "report",
-                "reportplayer",
-                "playerreport",
-                "builder").build(), new Forums());
         commandManager.register(commandManager.metaBuilder("jdamanager").build(), new JDAManager(this));
         commandManager.register(
             commandManager.metaBuilder("joinleavesounds").build(),
             new JoinLeaveSounds(this));
+        commandManager.register(commandManager.metaBuilder("live").build(), new Live(this));
         commandManager.register(
             commandManager.metaBuilder("nickname").aliases("nick").build(),
             new Nickname(this));
@@ -142,19 +128,10 @@ public class SilverstoneProxy {
             commandManager.metaBuilder("prestartwhenempty").build(),
             new RestartWhenEmpty(this));
         commandManager.register(commandManager.metaBuilder("realname").build(), new Realname(this));
-        commandManager.register(commandManager.metaBuilder("relay").build(), new Relay());
-        commandManager.register(commandManager.metaBuilder("rules").build(), new Rules(this));
         commandManager.register(
-            commandManager.metaBuilder("ssp").aliases("ssw").build(),
+            commandManager.metaBuilder("sspreload").aliases("ssprl").build(),
             new BaseCommand(this));
-        commandManager.register(commandManager.metaBuilder("warn").build(), new Warn(this));
-        commandManager.register(commandManager.metaBuilder("warnings").build(), new Warnings(this));
-        commandManager.register(commandManager.metaBuilder("warnlist").build(), new WarnList(this));
-        commandManager.register(commandManager.metaBuilder("warnqueue").build(), new WarnQueue(this));
-        commandManager.register(
-            commandManager.metaBuilder("warnreasons").aliases("categories", "reasons")
-                .build(),
-            new WarnReasons(this));
+        commandManager.register(commandManager.metaBuilder("whitelist").build(), new Whitelist(this));
     }
 
     @Subscribe
@@ -167,14 +144,10 @@ public class SilverstoneProxy {
         jdaThread = new Thread(
             () -> {
                 logger.info("Starting Discord bot...");
-                JDABuilder builder = JDABuilder.createDefault(new Secrets().botToken());
-                builder.disableIntents(GatewayIntent.GUILD_MESSAGE_TYPING);
-                builder.disableCache(CacheFlag.ACTIVITY, CacheFlag.VOICE_STATE);
-                builder.setMemberCachePolicy(MemberCachePolicy.NONE);
+                JDABuilder builder = JDABuilder.createLight(new Secrets().botToken());
                 builder.setStatus(OnlineStatus.ONLINE);
                 builder.setActivity(Activity.customStatus("Always watching"));
                 builder.setEnableShutdownHook(false);
-                builder.addEventListeners(new DiscordButtons(this));
                 jda = builder.build();
 
                 errors = new ConsoleErrors(this);

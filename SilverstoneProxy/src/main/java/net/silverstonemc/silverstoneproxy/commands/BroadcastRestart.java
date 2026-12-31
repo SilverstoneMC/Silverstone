@@ -12,8 +12,8 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.silverstonemc.silverstoneproxy.SilverstoneProxy;
 
-public class Restart implements SimpleCommand {
-    public Restart(SilverstoneProxy instance) {
+public class BroadcastRestart implements SimpleCommand {
+    public BroadcastRestart(SilverstoneProxy instance) {
         i = instance;
     }
 

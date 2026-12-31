@@ -3,9 +3,8 @@ name: SilverstoneGlobal
 description: Designed for the Silverstone network backend servers
 version: %VERSION%
 author: JasonHorkles
-api-version: '26.1.2'
+api-version: '26.4.1'
 softdepend:
-  - DiscordSRV
   - Essentials
 depend:
   - LuckPerms
@@ -21,12 +20,6 @@ commands:
     permission: silverstone.admin
   bcshutdown:
     permission: silverstone.admin
-  buy:
-    aliases: [ ranks, donate ]
-  bwarn:
-    description: "Send warning from backend server to proxy"
-    permission: silverstone.owner
-    usage: "§cUsage: /bwarn <player> <reason>"
   centeronblock:
     permission: silverstone.admin
   chatcolor:
@@ -35,13 +28,8 @@ commands:
     aliases: [ news ]
   effects:
     permission: silverstone.moderator
-  exit:
-    permission: silverstone.exit
   forcerestart:
     permission: silverstone.admin
-  freezeserver:
-    permission: silverstone.owner
-    usage: "§cUsage: /freezeserver <seconds> confirm"
   ggamerule:
     permission: silverstone.admin
     usage: "§cUsage: /globalgamerule <gamerule> <value>"
@@ -52,8 +40,6 @@ commands:
   listops:
     aliases: [ oplist ]
     permission: silverstone.admin
-  live:
-    permission: silverstone.owner
   localchat:
     aliases: [ lc, local ]
     permission: silverstone.admin
@@ -80,9 +66,6 @@ commands:
     usage: "§cUsage: /spectate <player>"
   ssgrl:
     permission: silverstone.admin
-  stuck:
-    aliases: [ trapped ]
-    permission: silverstone.stuck
   tips:
     description: "Server tips"
   updatecommands:
@@ -98,15 +81,9 @@ permissions:
     default: op
   silverstone.chatcolor:
     default: op
-  silverstone.exit:
-    default: true
-  silverstone.live:
-    default: false
   silverstone.moderator:
     default: op
   silverstone.nightvision:
     default: op
   silverstone.owner:
     default: op
-  silverstone.stuck:
-    default: false

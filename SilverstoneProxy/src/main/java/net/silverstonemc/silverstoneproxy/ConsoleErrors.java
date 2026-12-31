@@ -52,7 +52,6 @@ public class ConsoleErrors extends AbstractAppender {
         "unable to connect to server",
         "disconnected while connecting to",
         "exception encountered in com.velocitypowered.proxy.connection.backend.BackendPlaySessionHandler",
-        "Failed to renew GUI cache.",
         "Couldn't pass ProxyShutdownEvent to",
         "DNS resolution failed: discord.com",
         "RestAction queue returned failure: [ErrorResponseException] -1: java.net.UnknownHostException");
@@ -107,7 +106,6 @@ public class ConsoleErrors extends AbstractAppender {
             SilverstoneProxy.getInstance(), () -> {
                 String username = log.replaceAll(".*\\[connected player] ", "").replaceAll(" \\(.*", "");
                 UUID uuid = Leave.recentlyQuit.get(username);
-                // The player will be null if they're vanished too
                 if (uuid == null) return;
 
                 TextComponent.Builder message = Component.text().decorate(TextDecoration.ITALIC).color(

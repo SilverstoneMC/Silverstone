@@ -1,6 +1,6 @@
 # Info
 
-Join our Discord server for the latest news [here](https://silverstonemc.net/discord)
+Join our Discord server for the latest news [here](https://discord.gg/VVSUEPd)
 
 ## Meet the staff
 

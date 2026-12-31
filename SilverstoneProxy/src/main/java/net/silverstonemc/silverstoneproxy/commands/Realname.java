@@ -19,11 +19,6 @@ public class Realname implements SimpleCommand {
         i = instance;
     }
 
-    @Override
-    public boolean hasPermission(final Invocation invocation) {
-        return invocation.source().hasPermission("silverstone.realname");
-    }
-
     private final SilverstoneProxy i;
 
     @SuppressWarnings("DataFlowIssue")
