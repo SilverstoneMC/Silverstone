@@ -184,6 +184,7 @@ public class Join {
 
             UserManager.playerMap.remove(uuid);
             new UserManager(i).addUser(uuid, username);
+            new WhitelistUtils(i).addPlayer(username, i.server.getConsoleCommandSource());
         }
     }
 }

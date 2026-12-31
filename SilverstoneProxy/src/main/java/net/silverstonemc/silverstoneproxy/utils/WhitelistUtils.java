@@ -42,16 +42,11 @@ public class WhitelistUtils {
                         "whitelist",
                         uuid);
 
-                    if (whitelistNode.virtual()) {
-                        whitelistNode.set(playerInfo.name());
-                        i.fileManager.save(WHITELIST);
+                    whitelistNode.set(playerInfo.name());
+                    i.fileManager.save(WHITELIST);
 
-                        sender.sendMessage(Component.text("Added ", NamedTextColor.GREEN)
-                            .append(Component.text(playerInfo.name()), Component.text(" to the whitelist.")));
-
-                    } else sender.sendMessage(Component.text(
-                        playerInfo.name() + " is already whitelisted.",
-                        NamedTextColor.RED));
+                    sender.sendMessage(Component.text("Added ", NamedTextColor.GREEN)
+                        .append(Component.text(playerInfo.name()), Component.text(" to the whitelist.")));
 
                 } catch (SerializationException e) {
                     throw new RuntimeException(e);
