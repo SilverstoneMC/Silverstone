@@ -83,7 +83,8 @@ public class Nickname implements SimpleCommand {
             "silverstone.nickname.formats"))) {
             sender.sendMessage(Component.text("Click ", NamedTextColor.DARK_GREEN).append(
                 Component.text("here", NamedTextColor.DARK_AQUA, TextDecoration.UNDERLINED)
-                    .clickEvent(ClickEvent.openUrl("https://docs.advntr.dev/minimessage/format.html#color")),
+                    .clickEvent(ClickEvent.openUrl(
+                        "https://docs.papermc.io/adventure/minimessage/format/#color")),
                 Component.text(" to see available formatting.", NamedTextColor.DARK_GREEN)));
             return;
         }
@@ -128,10 +129,11 @@ public class Nickname implements SimpleCommand {
             MiniMessage.miniMessage().stripTags(args[0]))) return;
 
         if (differentTarget) {
-            sender.sendMessage(Component.text("You have set ", NamedTextColor.GREEN).append(
-                Component.text(player.getUsername()),
-                Component.text("'s nickname to "),
-                miniMessage.deserialize(args[0])));
+            sender.sendMessage(Component.text("You have set ", NamedTextColor.GREEN)
+                .append(
+                    Component.text(player.getUsername()),
+                    Component.text("'s nickname to "),
+                    miniMessage.deserialize(args[0])));
 
             player.sendMessage(Component.text("Your nickname was changed to ", NamedTextColor.GREEN)
                 .append(miniMessage.deserialize(args[0])));
