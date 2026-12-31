@@ -6,7 +6,7 @@
 
     <groupId>net.silverstonemc</groupId>
     <artifactId>SilverstoneGlobal</artifactId>
-    <version>8.0.0</version>
+    <version>8.0.1</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>

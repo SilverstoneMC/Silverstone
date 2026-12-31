@@ -92,7 +92,7 @@ public class SilverstoneGlobal extends JavaPlugin implements Listener {
         if (essentials != null) pluginManager.registerEvents(new AFK(this), this);
         pluginManager.registerEvents(new CancelChat(), this);
         pluginManager.registerEvents(new Gamemode(), this);
-        pluginManager.registerEvents(new JoinAndLeave(this), this);
+        pluginManager.registerEvents(new JoinAndLeave(), this);
         pluginManager.registerEvents(new Kick(), this);
         pluginManager.registerEvents(new TabComplete(), this);
 
