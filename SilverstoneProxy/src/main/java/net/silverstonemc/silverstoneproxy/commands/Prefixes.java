@@ -42,7 +42,7 @@ public class Prefixes implements SimpleCommand {
         for (Group group : sortedGroups) {
             if (group.getNodes(NodeType.PREFIX).isEmpty()) continue;
             String rawPrefix = group.getCachedData().getMetaData().getPrefix();
-            if (rawPrefix == null) return;
+            if (rawPrefix == null) continue;
 
             TextComponent prefix = LegacyComponentSerializer.legacy('&').deserialize(rawPrefix);
             prefixList.append(
