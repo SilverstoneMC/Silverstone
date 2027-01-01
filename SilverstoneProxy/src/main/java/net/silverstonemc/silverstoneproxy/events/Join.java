@@ -1,10 +1,12 @@
 package net.silverstonemc.silverstoneproxy.events;
 
 import static net.silverstonemc.silverstoneproxy.ConfigurationManager.FileType.CONFIG;
+import static net.silverstonemc.silverstoneproxy.ConfigurationManager.FileType.PREVIOUS;
 
 import com.google.common.io.ByteArrayDataOutput;
 import com.google.common.io.ByteStreams;
 import com.velocitypowered.api.event.Subscribe;
+import com.velocitypowered.api.event.player.PlayerChooseInitialServerEvent;
 import com.velocitypowered.api.event.player.ServerConnectedEvent;
 import com.velocitypowered.api.event.player.ServerPreConnectEvent;
 import com.velocitypowered.api.proxy.Player;
@@ -22,10 +24,14 @@ import net.silverstonemc.silverstoneproxy.UserManager;
 import net.silverstonemc.silverstoneproxy.utils.NicknameUtils;
 import net.silverstonemc.silverstoneproxy.utils.WhitelistUtils;
 
+import org.spongepowered.configurate.ConfigurationNode;
+import org.spongepowered.configurate.serialize.SerializationException;
+
 import java.awt.*;
 import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -35,6 +41,34 @@ public class Join {
     }
 
     private final SilverstoneProxy i;
+
+    @Subscribe
+    public void setServer(PlayerChooseInitialServerEvent event) {
+        if (event.getInitialServer().isEmpty()) return;
+
+        // Should be survival by default
+        String serverName = event.getInitialServer().get().getServerInfo().getName();
+        if (serverName.equals("survival")) return;
+
+        // Get the server the player should be sent to, if any
+        ConfigurationNode forcedServerNode = i.fileManager.files.get(PREVIOUS).node(
+            "servers",
+            event.getPlayer().getUniqueId().toString());
+        if (forcedServerNode.virtual()) return;
+
+        // If the forced server no longer exists, gracefully delete it
+        Optional<RegisteredServer> forcedServer = i.server.getServer(forcedServerNode.getString());
+        if (forcedServer.isEmpty()) {
+            try {
+                forcedServerNode.set(null);
+                i.fileManager.save(PREVIOUS);
+            } catch (SerializationException e) {
+                throw new RuntimeException(e);
+            }
+            return;
+        }
+        event.setInitialServer(forcedServer.get());
+    }
 
     @Subscribe
     public void onServerConnect(ServerPreConnectEvent event) {
@@ -166,9 +200,10 @@ public class Join {
             i.server.getScheduler().buildTask(
                 i, () -> {
                     for (Player players : i.server.getAllPlayers())
-                        players.sendMessage(Component.text(username, NamedTextColor.AQUA).append(
-                            Component.text(" was previously known as ", NamedTextColor.GRAY),
-                            Component.text(oldUsername, NamedTextColor.AQUA)));
+                        players.sendMessage(Component.text(username, NamedTextColor.AQUA)
+                            .append(
+                                Component.text(" was previously known as ", NamedTextColor.GRAY),
+                                Component.text(oldUsername, NamedTextColor.AQUA)));
                 }).delay(1, TimeUnit.SECONDS).schedule();
 
             // Notify the Discord

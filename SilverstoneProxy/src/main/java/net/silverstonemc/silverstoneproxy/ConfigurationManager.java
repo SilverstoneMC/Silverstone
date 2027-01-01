@@ -27,6 +27,7 @@ public class ConfigurationManager {
     public enum FileType {
         CONFIG("config.yml"),
         NICKNAMES("nicknames.yml"),
+        PREVIOUS("previous-servers.yml"),
         USERCACHE("usercache.yml"),
         WHITELIST("whitelist.yml");
 
@@ -50,6 +51,7 @@ public class ConfigurationManager {
 
         files.put(FileType.CONFIG, loadFile(FileType.CONFIG));
         files.put(FileType.NICKNAMES, loadFile(FileType.NICKNAMES));
+        files.put(FileType.PREVIOUS, loadFile(FileType.PREVIOUS));
         files.put(FileType.USERCACHE, loadFile(FileType.USERCACHE));
         files.put(FileType.WHITELIST, loadFile(FileType.WHITELIST));
     }

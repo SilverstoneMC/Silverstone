@@ -1,5 +1,7 @@
 package net.silverstonemc.silverstoneproxy.events;
 
+import static net.silverstonemc.silverstoneproxy.ConfigurationManager.FileType.PREVIOUS;
+
 import com.google.common.io.ByteArrayDataOutput;
 import com.google.common.io.ByteStreams;
 import com.velocitypowered.api.event.Subscribe;
@@ -13,6 +15,9 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.silverstonemc.silverstoneproxy.SilverstoneProxy;
 import net.silverstonemc.silverstoneproxy.utils.NicknameUtils;
+
+import org.spongepowered.configurate.ConfigurationNode;
+import org.spongepowered.configurate.serialize.SerializationException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -36,6 +41,25 @@ public class Leave {
         if (event.getLoginStatus() == DisconnectEvent.LoginStatus.CANCELLED_BY_USER_BEFORE_COMPLETE) return;
 
         Player player = event.getPlayer();
+
+        // Save player's previous server, assuming it's not the default (survival)
+        if (player.getCurrentServer().isPresent()) {
+            String serverName = player.getCurrentServer().get().getServerInfo().getName();
+
+            try {
+                ConfigurationNode previousNode = i.fileManager.files.get(PREVIOUS).node(
+                    "servers",
+                    event.getPlayer().getUniqueId().toString());
+
+                // Remove the previous server if it was survival - we like clean files :)
+                if (serverName.equals("survival")) previousNode.set(null);
+                else previousNode.set(serverName);
+
+                i.fileManager.save(PREVIOUS);
+            } catch (SerializationException e) {
+                throw new RuntimeException(e);
+            }
+        }
 
         // Add user to cache for crash/timeout messages
         recentlyQuit.put(player.getUsername(), player.getUniqueId());
