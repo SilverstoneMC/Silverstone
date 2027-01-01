@@ -51,12 +51,10 @@ public class Help implements CommandExecutor {
 
                 Component.text("\n/wesui toggle ", NamedTextColor.AQUA)
                     .clickEvent(ClickEvent.runCommand("/wesui toggle")),
-
                 Component.text("to toggle the selection particles", NamedTextColor.GREEN),
-                Component.text(
-                    "\nLow-effort plots are deleted after 60 days of inactivity.",
-                    NamedTextColor.RED,
-                    TextDecoration.BOLD)));
+
+                Component.text("\n/tips ", NamedTextColor.AQUA).clickEvent(ClickEvent.runCommand("/tips")),
+                Component.text("to see helpful tips", NamedTextColor.GREEN)));
 
             case "survival" -> plugin.getServer().dispatchCommand(sender, "tips");
         }

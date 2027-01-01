@@ -105,32 +105,31 @@ public class Join {
         String username = player.getUsername();
         UUID uuid = player.getUniqueId();
 
-        if (event.getPreviousServer().isPresent()) {
-            Component displayName = new NicknameUtils(i).getDisplayName(uuid);
-            TextComponent message = Component.text().append(
-                displayName.colorIfAbsent(NamedTextColor.AQUA),
-                Component.text(" has switched to the ", NamedTextColor.GRAY),
-                Component.text(event.getServer().getServerInfo().getName(), NamedTextColor.AQUA),
-                Component.text(" server", NamedTextColor.GRAY)).build();
-
-            for (Player players : i.server.getAllPlayers())
-                players.sendMessage(message);
-
-            i.server.getConsoleCommandSource().sendMessage(message);
-
-            ByteArrayDataOutput out = ByteStreams.newDataOutput();
-            out.writeUTF("switchsound");
-            out.writeUTF(event.getPlayer().getUniqueId().toString());
-            for (RegisteredServer servers : i.server.getAllServers())
-                servers.sendPluginMessage(SilverstoneProxy.IDENTIFIER, out.toByteArray());
-
-            return;
-        }
-
-
         // Delay slightly to ensure the player has fully joined
         i.server.getScheduler().buildTask(
             i, () -> {
+                if (event.getPreviousServer().isPresent()) {
+                    Component displayName = new NicknameUtils(i).getDisplayName(uuid);
+                    TextComponent message = Component.text().append(
+                        displayName.colorIfAbsent(NamedTextColor.AQUA),
+                        Component.text(" has switched to the ", NamedTextColor.GRAY),
+                        Component.text(event.getServer().getServerInfo().getName(), NamedTextColor.AQUA),
+                        Component.text(" server", NamedTextColor.GRAY)).build();
+
+                    for (Player players : i.server.getAllPlayers())
+                        players.sendMessage(message);
+
+                    i.server.getConsoleCommandSource().sendMessage(message);
+
+                    ByteArrayDataOutput out = ByteStreams.newDataOutput();
+                    out.writeUTF("switchsound");
+                    out.writeUTF(event.getPlayer().getUniqueId().toString());
+                    for (RegisteredServer servers : i.server.getAllServers())
+                        servers.sendPluginMessage(SilverstoneProxy.IDENTIFIER, out.toByteArray());
+
+                    return;
+                }
+
                 // Send server links
                 List<ServerLink> links = new ArrayList<>();
                 links.add(ServerLink.serverLink(ServerLink.Type.ANNOUNCEMENTS, "https://discord.gg/VVSUEPd"));
@@ -224,6 +223,6 @@ public class Join {
                     new UserManager(i).addUser(uuid, username);
                     new WhitelistUtils(i).addPlayer(username, i.server.getConsoleCommandSource());
                 }
-            }).delay(5, TimeUnit.MILLISECONDS).schedule();
+            }).delay(1, TimeUnit.MILLISECONDS).schedule();
     }
 }
